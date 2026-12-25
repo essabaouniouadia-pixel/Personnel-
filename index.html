@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7edf2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mon Espace">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Mon Espace — Suivi personnel</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-mark">✦</div>
+  <div><p class="eyebrow">TON ESPACE PERSONNEL</p><h1>Mon Espace</h1></div>
+  <button class="icon-btn" id="exportBtn" title="Exporter mes données">⇧</button>
+</header>
+<main>
+<section class="hero">
+  <div><p class="eyebrow">AVANCER À TON RYTHME</p><h2>Un peu chaque jour,<br>vers tes objectifs. 🌷</h2><p class="muted">Études · Organisation · Lectures · Projets</p></div>
+  <div class="progress-ring" id="weekRing"><strong id="weekPercent">0%</strong><span>cette semaine</span></div>
+</section>
+<nav class="tabs" aria-label="Sections">
+<button class="tab active" data-tab="home">Accueil</button>
+<button class="tab" data-tab="islam">Études islam</button>
+<button class="tab" data-tab="tasks">To-do</button>
+<button class="tab" data-tab="goals">Objectifs</button>
+<button class="tab" data-tab="reading">Lectures</button>
+<button class="tab" data-tab="sport">Sport</button>
+<button class="tab" data-tab="quran">Coran</button>
+<button class="tab" data-tab="stats">Statistiques</button>
+</nav>
+
+<section class="page active" id="page-home">
+  <div class="section-head"><div><p class="eyebrow">TON TABLEAU DE BORD</p><h2>Aujourd’hui</h2></div><span class="date-pill" id="todayDate"></span></div>
+  <div class="grid-cards">
+    <article class="metric-card"><span>☑️</span><strong id="todoMetric">0</strong><small>Tâches terminées</small></article>
+    <article class="metric-card"><span>📚</span><strong id="readingMetric">0</strong><small>Lectures en cours</small></article>
+    <article class="metric-card"><span>🎯</span><strong id="goalMetric">0</strong><small>Objectifs actifs</small></article>
+  </div>
+  <article class="panel">
+    <div class="section-head"><h3>Mes priorités du jour</h3><button class="text-btn" data-goto="tasks">Voir tout →</button></div>
+    <div id="homeTasks" class="empty">Ajoute tes premières tâches dans l’onglet To-do.</div>
+  </article>
+  <article class="panel">
+    <div class="section-head"><h3>Mon apprentissage islamique</h3><button class="text-btn" data-goto="islam">Ouvrir →</button></div>
+    <div id="homeIslam" class="empty">Suis tes cours, tes révisions et tes évaluations.</div>
+  </article>
+  <article class="panel quote"><p>« Les œuvres les plus aimées d’Allah sont les plus régulières, même si elles sont peu nombreuses. »</p><small>Rappel de régularité — vérifie les références des textes religieux dans tes sources.</small></article>
+</section>
+
+<section class="page" id="page-islam">
+  <div class="section-head"><div><p class="eyebrow">APPRENTISSAGE & RÉVISION</p><h2>Mes études islamiques</h2></div><button class="primary small" id="addStudyBtn">+ Séance</button></div>
+  <p class="muted">Retrouve tes matières, note tes séances et visualise ta progression.</p>
+  <div id="studySubjects" class="subject-list"></div>
+  <article class="panel">
+    <h3>Ajouter une séance d’étude</h3>
+    <form id="studyForm" class="form-grid">
+      <label>Matière<select id="studySubject" required></select></label>
+      <label>Type<select id="studyType"><option>Cours</option><option>Révision</option><option>Mémorisation</option><option>Lecture</option><option>Évaluation</option></select></label>
+      <label class="wide">Sujet étudié<input id="studyTopic" placeholder="Ex. Les conditions de la prière" required></label>
+      <label>Date<input id="studyDate" type="date" required></label>
+      <label>Durée (minutes)<input id="studyDuration" type="number" min="1" value="30"></label>
+      <label class="wide">Notes / points à revoir<textarea id="studyNotes" rows="3" placeholder="Ce que j’ai appris, questions, références…"></textarea></label>
+      <button class="primary wide" type="submit">Enregistrer la séance</button>
+    </form>
+  </article>
+  <article class="panel"><div class="section-head"><h3>Historique des séances</h3><span class="counter" id="studyCount">0 séance</span></div><div id="studyHistory" class="stack-list empty">Aucune séance enregistrée.</div></article>
+</section>
+
+<section class="page" id="page-tasks">
+  <div class="section-head"><div><p class="eyebrow">ORGANISATION QUOTIDIENNE</p><h2>Ma to-do list</h2></div><span class="counter" id="taskCount">0 tâche</span></div>
+  <form id="taskForm" class="panel form-grid">
+    <label class="wide">Nouvelle tâche<input id="taskTitle" placeholder="Ex. Réviser le cours de tawhid" required></label>
+    <label>Catégorie<select id="taskCategory"><option>Personnel</option><option>Islam</option><option>Travail</option><option>Maison</option><option>Bien-être</option><option>Autre</option></select></label>
+    <label>Échéance<input id="taskDue" type="date"></label>
+    <label>Priorité<select id="taskPriority"><option>Normale</option><option>Haute</option><option>Basse</option></select></label>
+    <button class="primary wide" type="submit">+ Ajouter à ma liste</button>
+  </form>
+  <div class="filter-row"><button class="filter active" data-filter="all">Toutes</button><button class="filter" data-filter="open">À faire</button><button class="filter" data-filter="done">Terminées</button></div>
+  <div id="taskList" class="stack-list"></div>
+</section>
+
+<section class="page" id="page-goals">
+  <div class="section-head"><div><p class="eyebrow">CAP SUR L’ESSENTIEL</p><h2>Mes objectifs</h2></div></div>
+  <form id="goalForm" class="panel form-grid">
+    <label class="wide">Mon objectif<input id="goalTitle" placeholder="Ex. Terminer un livre de science bénéfique" required></label>
+    <label>Domaine<select id="goalArea"><option>Spiritualité</option><option>Apprentissage</option><option>Lecture</option><option>Personnel</option><option>Professionnel</option><option>Bien-être</option></select></label>
+    <label>Date cible<input id="goalDate" type="date"></label>
+    <label class="wide">Comment mesurer ma progression ?<input id="goalMeasure" placeholder="Ex. 4 chapitres / 20 séances / 3 fois par semaine"></label>
+    <button class="primary wide" type="submit">+ Créer l’objectif</button>
+  </form>
+  <div id="goalList" class="goal-list"></div>
+</section>
+
+<section class="page" id="page-reading">
+  <div class="section-head"><div><p class="eyebrow">CULTIVER SA CONNAISSANCE</p><h2>Mes lectures</h2></div></div>
+  <form id="bookForm" class="panel form-grid">
+    <label class="wide">Titre du livre<input id="bookTitle" placeholder="Titre de l’ouvrage" required></label>
+    <label>Auteur<input id="bookAuthor" placeholder="Auteur"></label>
+    <label>Catégorie<select id="bookCategory"><option>Islam</option><option>Développement personnel</option><option>Littérature</option><option>Professionnel</option><option>Autre</option></select></label>
+    <label>Nombre total de pages<input id="bookPages" type="number" min="1" placeholder="Ex. 240"></label>
+    <label>Page actuelle<input id="bookCurrent" type="number" min="0" value="0"></label>
+    <button class="primary wide" type="submit">+ Ajouter une lecture</button>
+  </form>
+  <div id="bookList" class="book-list"></div>
+</section>
+
+
+<section class="page" id="page-sport">
+  <div class="section-head"><div><p class="eyebrow">MOUVEMENT & RÉGULARITÉ</p><h2>Mon suivi sportif</h2></div><span class="counter" id="sportCount">0 séance</span></div>
+  <div class="grid-cards">
+    <article class="metric-card"><span>🏃‍♀️</span><strong id="sportSessionsMetric">0</strong><small>Séances enregistrées</small></article>
+    <article class="metric-card"><span>⏱️</span><strong id="sportMinutesMetric">0</strong><small>Minutes d’activité</small></article>
+    <article class="metric-card"><span>☑️</span><strong id="sportDoneMetric">0</strong><small>Exercices cochés</small></article>
+  </div>
+  <article class="panel">
+    <h3>Ajouter une séance</h3>
+    <form id="sportForm" class="form-grid">
+      <label>Date<input id="sportDate" type="date" required></label>
+      <label>Activité<select id="sportActivity"><option>Marche</option><option>Course</option><option>Tapis de marche</option><option>Tapis de course</option><option>Renforcement musculaire</option><option>Musculation</option><option>Yoga</option><option>Pilates</option><option>Vélo</option><option>Natation</option><option>Mobilité / étirements</option><option>Autre</option></select></label>
+      <label>Partie du corps<select id="sportBody"><option>Cardio / endurance</option><option>Full body</option><option>Abdominaux / sangle abdominale</option><option>Bras</option><option>Dos</option><option>Jambes</option><option>Fessiers</option><option>Épaules</option><option>Mobilité / corps entier</option><option>Sans ciblage particulier</option></select></label>
+      <label>Durée (minutes)<input id="sportDuration" type="number" min="0" value="30"></label>
+      <label>Distance (km)<input id="sportDistance" type="number" min="0" step="0.1" placeholder="Facultatif"></label>
+      <label>Vitesse moyenne (km/h)<input id="sportSpeed" type="number" min="0" step="0.1" placeholder="Facultatif"></label>
+      <label class="wide">Exercices réalisés <small class="muted">Un exercice par ligne : ils apparaîtront sous forme de cases à cocher.</small><textarea id="sportExercises" rows="4" placeholder="Marche sur tapis
+Squats
+Gainage
+Fentes"></textarea></label>
+      <label class="wide">Notes<textarea id="sportNotes" rows="2" placeholder="Ressenti, intensité, progression…"></textarea></label>
+      <button class="primary wide" type="submit">Enregistrer ma séance</button>
+    </form>
+  </article>
+  <article class="panel"><div class="section-head"><h3>Mon historique sportif</h3><span class="counter">Coche les exercices effectués</span></div><div id="sportHistory" class="stack-list empty">Tes séances apparaîtront ici.</div></article>
+</section>
+
+<section class="page" id="page-quran">
+  <div class="section-head"><div><p class="eyebrow">LECTURE · MÉMORISATION · COMPRÉHENSION</p><h2>Mon parcours coranique</h2></div></div>
+  <div class="grid-cards">
+    <article class="metric-card"><span>📖</span><strong id="qReadMetric">0</strong><small>Lectures enregistrées</small></article>
+    <article class="metric-card"><span>🧠</span><strong id="qMemMetric">0</strong><small>Sourates mémorisées</small></article>
+    <article class="metric-card"><span>🌿</span><strong id="qTafsirMetric">0</strong><small>Tafsir étudiés</small></article>
+  </div>
+  <article class="panel">
+    <h3>📖 Enregistrer une lecture</h3>
+    <form id="qReadForm" class="form-grid">
+      <label>Sourate<input id="qReadSurah" placeholder="Ex. Al-Baqara" required></label>
+      <label>Date<input id="qReadDate" type="date" required></label>
+      <label>Du verset<input id="qReadFrom" type="number" min="1" placeholder="Ex. 1"></label>
+      <label>Au verset<input id="qReadTo" type="number" min="1" placeholder="Ex. 20"></label>
+      <label>Pages lues<input id="qReadPages" type="number" min="0" placeholder="Facultatif"></label>
+      <label class="wide">Notes<textarea id="qReadNotes" rows="2" placeholder="Réflexions ou points à retenir…"></textarea></label>
+      <button class="primary wide" type="submit">Ajouter ma lecture</button>
+    </form>
+    <div id="qReadList" class="stack-list"></div>
+  </article>
+  <article class="panel">
+    <h3>🧠 Mes sourates à mémoriser</h3>
+    <form id="qMemForm" class="form-grid">
+      <label>Sourate<input id="qMemSurah" placeholder="Ex. Ar-Rahman" required></label>
+      <label>État<select id="qMemStatus"><option>À apprendre</option><option>En cours</option><option>Apprise — à consolider</option><option>Mémorisée</option></select></label>
+      <label>Versets / passage<input id="qMemRange" placeholder="Ex. 1 à 20"></label>
+      <label>Dernière révision<input id="qMemReview" type="date"></label>
+      <label class="wide">Notes<textarea id="qMemNotes" rows="2" placeholder="Difficultés, erreurs à corriger, prochaine révision…"></textarea></label>
+      <button class="primary wide" type="submit">Ajouter à ma mémorisation</button>
+    </form>
+    <div id="qMemList" class="stack-list"></div>
+  </article>
+  <article class="panel">
+    <h3>🌿 Mon suivi du Tafsir</h3>
+    <form id="qTafsirForm" class="form-grid">
+      <label>Sourate / passage<input id="qTafsirSurah" placeholder="Ex. Tafsir de sourate Al-Fatiha" required></label>
+      <label>Date d’étude<input id="qTafsirDate" type="date" required></label>
+      <label>Versets étudiés<input id="qTafsirRange" placeholder="Ex. 1 à 7"></label>
+      <label>Source / enseignant<input id="qTafsirSource" placeholder="Livre, cours, enseignant…"></label>
+      <label class="wide">Enseignements et notes<textarea id="qTafsirNotes" rows="4" placeholder="Résumé, explications, bénéfices, questions à approfondir…"></textarea></label>
+      <button class="primary wide" type="submit">Enregistrer mon étude</button>
+    </form>
+    <div id="qTafsirList" class="stack-list"></div>
+  </article>
+  <article class="panel">
+    <h3>✨ Vocabulaire coranique</h3>
+    <form id="qWordForm" class="form-grid">
+      <label>Mot en arabe<input id="qWordArabic" dir="rtl" placeholder="الكلمة" required></label>
+      <label>Traduction / sens<input id="qWordMeaning" placeholder="Sens en français" required></label>
+      <label class="wide">Exemple / référence<input id="qWordContext" placeholder="Sourate, verset ou phrase"></label>
+      <button class="primary wide" type="submit">Ajouter le mot</button>
+    </form>
+    <div id="qWordList" class="word-list"></div>
+  </article>
+</section>
+
+<section class="page" id="page-stats">
+  <div class="section-head"><div><p class="eyebrow">VOIR LE CHEMIN PARCOURU</p><h2>Mes statistiques</h2></div></div>
+  <div class="grid-cards">
+    <article class="metric-card"><span>☑️</span><strong id="statDone">0</strong><small>Tâches accomplies</small></article>
+    <article class="metric-card"><span>⏱️</span><strong id="statMinutes">0</strong><small>Minutes d’étude</small></article>
+    <article class="metric-card"><span>📖</span><strong id="statBooks">0</strong><small>Livres suivis</small></article>
+  </div>
+  <article class="panel"><h3>Répartition des séances d’étude</h3><div id="subjectBars" class="bars"></div></article>
+  <article class="panel"><h3>Mon bilan</h3><p class="muted">Les chiffres se mettent à jour à mesure que tu ajoutes tes tâches, séances et lectures.</p><div id="statsSummary" class="summary-list"></div></article>
+  <article class="panel"><h3>Mes données</h3><p class="muted">Tes informations sont enregistrées dans le navigateur de cet appareil. Pense à exporter une sauvegarde de temps en temps.</p><div class="action-row"><button class="secondary" id="backupBtn">Exporter une sauvegarde</button><label class="secondary file-label">Importer une sauvegarde<input type="file" id="importFile" accept="application/json"></label></div><button class="danger text-btn" id="resetBtn">Réinitialiser toutes mes données</button></article>
+</section>
+</main>
+<footer>Un pas après l’autre. 🌷 <span>Mon Espace</span></footer>
+<script src="app.js"></script>
+</body></html>

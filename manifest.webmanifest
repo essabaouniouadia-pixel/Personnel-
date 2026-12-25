@@ -1,0 +1,20 @@
+{
+  "name": "Mon Espace — Suivi personnel",
+  "short_name": "Mon Espace",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffafb",
+  "theme_color": "#f7edf2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
